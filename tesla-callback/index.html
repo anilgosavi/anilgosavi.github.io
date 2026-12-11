@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locator · Tesla sign-in</title>
+<meta name="robots" content="noindex">
+<style>body{font:16px system-ui,sans-serif;margin:40px 24px;color:#14181f}a.b{display:inline-block;background:#1a73e8;color:#fff;padding:12px 18px;border-radius:22px;text-decoration:none;font-weight:600}</style>
+</head><body>
+<h2>Returning to Locator…</h2>
+<p id="msg">If nothing happens, tap the button.</p>
+<p><a class="b" id="go" href="#">Open Locator</a></p>
+<script>
+// Tesla sends ?code=…&state=… here. Hand them straight to the app; this page stores nothing.
+var q = location.search;
+var target = "locator://tesla-callback" + q;
+document.getElementById("go").href = target;
+if (/[?&]error=/.test(q)) document.getElementById("msg").textContent = "Tesla reported an error; open Locator to see it.";
+location.replace(target);
+</script>
+</body></html>
